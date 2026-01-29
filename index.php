@@ -1,0 +1,54 @@
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "epe_db";
+
+$conn = mysqli_connect($servername, $username, $password, $dbname);
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$query = "SELECT id, name, email, password, contact, gender FROM usertbl";
+$result = mysqli_query($conn, $query);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+</head>
+<body>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Contact</th>
+        <th>Gender</th>
+    </tr>
+
+    <?php
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<tr>
+                <td>{$row['id']}</td>
+                <td>{$row['name']}</td>
+                <td>{$row['email']}</td>
+                <td>{$row['password']}</td>
+                <td>{$row['contact']}</td>
+                <td>{$row['gender']}</td>
+            </tr>";
+        }
+    } else {
+        echo "<tr><td colspan='6'>No records found</td></tr>";
+    }
+    ?>
+</table>
+
+</body>
+</html>
